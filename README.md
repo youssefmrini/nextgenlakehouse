@@ -1,99 +1,62 @@
-# Videos
+# NextGenLakehouse — Video Demos & Code
 
-Repo dedicated to the content from the videos — Databricks notebooks, SQL scripts, and archives you can import and run.
-
----
-
-## Getting Started with Databricks ABAC
-
-**Type:** Databricks notebook (Python + SQL)  
-**Link:** [Getting Started with Databricks ABAC](https://github.com/youssefmrini/Videos/blob/main/Getting%20Started%20with%20Databricks%20ABAC)
-
-Walkthrough of **Attribute-Based Access Control (ABAC)** on Databricks with Unity Catalog: row-level filtering and column masking using tags and policies.
-
-**Contents:**
-- **Row filtering:** Create a schema-level policy that hides rows (e.g. “West” region) for a group using a row filter function and `MATCH COLUMNS hasTag('geo_region') AS region USING COLUMNS(region, 'West')`.
-- **Column masking:** Mask PII columns (SSN, address) with a masking function for a group, using `hasTagValue('sensitive_pii','ssn')` and `EXCEPT` for groups that should see unmasked data.
-- **Tags:** Apply tags to columns (`sensitive_pii`, `geo_region`) and use them in policies.
-- **Policies:** `CREATE POLICY ... ROW FILTER` / `COLUMN MASK` with `TO` and `EXCEPT` for account groups (`demo_fgac_group_1`, `demo_fgac_group_2`).
-- **Complex masking:** Conditional mask (e.g. mask SSN only when another column has a given value) using a multi-argument masking function.
-- **Iceberg:** Short section on creating and querying an Iceberg table in the same catalog.
-
-**Use case:** Learn how to implement row- and column-level security with Unity Catalog ABAC (tags, row filters, column masks, TO/EXCEPT).
-
-**Note:** Uses catalog/schema and S3 paths from the video; adjust `dkushari_uc`, `fgac_abac`, and managed location to your environment.
+Companion repository for the **[NextGenLakehouse YouTube channel](https://www.youtube.com/@nextgenlakehouse)** and **[nextgenlakehouse.com](https://nextgenlakehouse.com/)** — Databricks notebooks, SQL scripts, `.dbc` archives, and Python examples you can import and run directly in your workspace.
 
 ---
 
-## Getting Started with SQL Scripting.dbc
+## Contents
 
-**Type:** Databricks notebook archive (`.dbc`)  
-**Link:** [Getting Started with SQL Scripting.dbc](https://github.com/youssefmrini/Videos/blob/main/Getting%20Started%20with%20SQL%20Scripting.dbc)
-
-A **Databricks notebook export** (`.dbc`) for the “Getting Started with SQL Scripting” video. Import it into your workspace to get the full notebook(s) and run the examples.
-
-**How to use:** In Databricks, go to **Workspace** → **Import** → choose **File** and upload `Getting Started with SQL Scripting.dbc`, or drag-and-drop into the workspace.
-
-**Use case:** Follow along with the SQL Scripting video using the same notebooks (variables, blocks, control flow, etc.) in your own workspace.
-
----
-
-## Getting started with collation in databricks sql.sql
-
-**Type:** SQL notebook  
-**Link:** [Getting started with collation in databricks sql.sql](https://github.com/youssefmrini/Videos/blob/main/Getting%20started%20with%20collation%20in%20databricks%20sql.sql)
-
-**Collation** in Databricks SQL: case-insensitive and locale-aware string comparison and ordering without always using `LOWER()`/`UPPER()`.
-
-**Contents:**
-- **Collation literals:** `'a' COLLATE UNICODE`, `'b' COLLATE DE_CI_AI`; `collation(...)` to inspect the collation of a value.
-- **Table/schema default:** `DEFAULT COLLATION UTF8_LCASE` or `UNICODE_CI_AI` on table/schema.
-- **Column-level:** `ALTER COLUMN ... TYPE STRING COLLATE UNICODE_CI_AI`, `UTF8_LCASE_RTRIM`, etc.
-- **Comparisons:** Case-sensitive vs case-insensitive (`WHERE name = 'mihailo'` vs `WHERE pet_name = 'felix'` with `UTF8_LCASE`); `UNICODE_RTRIM` for ignoring trailing spaces.
-- **Joins and functions:** Joining on collated columns; behavior of `contains`, `startswith`, `endswith`, `replace` with collation.
-- **Ordering:** `ORDER BY first_name` with table/column collation; `ORDER BY ... COLLATE unicode_ai_ci`.
-
-**Use case:** Implement case-insensitive or locale-specific sorting and filtering in Databricks SQL using collation instead of ad-hoc `LOWER()`/`UPPER()`.
-
-**Note:** Uses catalog/schema `kent_marten_test_catalog` / `colSchema` (and similar); change to your catalog and schema.
+| Demo | File / Folder | Topic |
+|---|---|---|
+| **Tag Propagation & ABAC** | [`Tag Propagation.py`](./Tag%20Propagation.py) | Automatic Unity Catalog governed tag propagation across CTAS/downstream tables with ABAC column masking. |
+| **Unity Catalog Secrets** | [`Unity Catalog Secrets — Demo & Script.ipynb`](./Unity%20Catalog%20Secrets%20%E2%80%94%20Demo%20%26%20Script.ipynb) | End-to-end walkthrough of Unity Catalog secrets as 3-level securable objects (`catalog.schema.secret_name`). |
+| **Multi-Statement Transactions (MTT)** | [`Getting started with MTT.sql`](./Getting%20started%20with%20MTT.sql) | Catalog-managed Delta tables with `BEGIN ... END`, `BEGIN ATOMIC`, and `BEGIN TRANSACTION` / `COMMIT` / `ROLLBACK`. |
+| **Python Unit Testing on Databricks** | [`python-unit-tests-demo/`](./python-unit-tests-demo/) | Hands-on `pytest` demo (`pricing.py` + `test_pricing.py`) with a deliberate boundary bug to fix during live walkthroughs. |
+| **Databricks ABAC** | [`Getting Started with Databricks ABAC`](./Getting%20Started%20with%20Databricks%20ABAC) | Unity Catalog Attribute-Based Access Control: row filters, column masks, tags, `TO`/`EXCEPT` groups, and Iceberg tables. |
+| **SQL Scripting** | [`Getting Started with SQL Scripting.dbc`](./Getting%20Started%20with%20SQL%20Scripting.dbc) | Importable Databricks archive covering SQL variables, blocks, and control flow. |
+| **Databricks SQL Collation** | [`Getting started with collation in databricks sql.sql`](./Getting%20started%20with%20collation%20in%20databricks%20sql.sql) | Case-insensitive and locale-aware comparisons, joins, and ordering (`UTF8_LCASE`, `UNICODE_CI_AI`, `UNICODE_RTRIM`). |
+| **Recursive CTEs** | [`Getting started with recursive CTE.sql`](./Getting%20started%20with%20recursive%20CTE.sql) | `WITH RECURSIVE` patterns in Databricks SQL: org hierarchies, stepwise formula evaluation, and sessionization. |
 
 ---
 
-## Getting started with recursive CTE.sql
+## Demo Details
 
-**Type:** SQL script / notebook  
-**Link:** [Getting started with recursive CTE.sql](https://github.com/youssefmrini/Videos/blob/main/Getting%20started%20with%20recursive%20CTE.sql)
+### Tag Propagation (`Tag Propagation.py`)
+Demonstrates tagging a sensitive column once at the source table and watching both the governed tag and its ABAC column-masking policy automatically propagate into downstream CTAS tables without re-tagging.
+- **Prerequisites:** Serverless compute or DBR 19+ with the Tag Propagation preview enabled.
 
-Examples of **recursive CTEs** (`WITH RECURSIVE`) in Databricks SQL: hierarchies, expression evaluation, and sessionization.
+### Unity Catalog Secrets (`Unity Catalog Secrets — Demo & Script.ipynb`)
+Walkthrough of creating, granting (`CREATE SECRET`, `READ SECRET`, `WRITE SECRET`, `REFERENCE SECRET`), and consuming Unity Catalog secrets across workspaces with automatic notebook output redaction.
 
-**Example 1 — Hierarchy (employee → manager):**
-- Table `emps(name, mgr)`; root row where `mgr IS NULL`.
-- Recursive CTE builds `(e, m, path)` with `array_append(path, name)` to walk from root to leaves.
-- Use case: org charts, tree traversal.
+### Multi-Statement Transactions (`Getting started with MTT.sql`)
+Compares non-atomic blocks (`BEGIN ... END`), atomic blocks (`BEGIN ATOMIC ... END`), and explicit multi-statement transactions (`BEGIN TRANSACTION`) on catalog-managed tables (`'delta.feature.catalogManaged' = 'supported'`).
 
-**Example 2 — Formula evaluation:**
-- Variable `v_formula` (e.g. `'6*3/2*9-4+7'`).
-- Recursive CTE parses and evaluates step-by-step (one operator per level: `*`, `/`, `+`, `-`).
-- Use case: simple expression evaluation or parsing in SQL.
+### Python Unit Testing (`python-unit-tests-demo/`)
+Small pricing module (`pricing.py`) paired with `pytest` tests (`test_pricing.py`). Run locally or in a Databricks workspace with:
+```bash
+pytest python-unit-tests-demo/
+```
 
-**Example 3 — Sessionization:**
-- Table `sessionize(id, ts)` with event timestamps.
-- **Rule 1:** New session when gap ≥ 5 minutes (window + `lag`, then `sum(new_session)` for `session_id`).
-- **Rule 2:** Session validity (e.g. “session lasts 5 minutes after start”): recursive CTE over ordered `id` to assign `session_ts` and `session_id` based on the 5-minute rule.
+### Getting Started with Databricks ABAC (`Getting Started with Databricks ABAC`)
+Row-level filtering (`CREATE POLICY ... ROW FILTER`), PII column masking (`CREATE POLICY ... COLUMN MASK`), conditional masks, and group exceptions (`TO` / `EXCEPT`). Adjust the catalog/schema (`dkushari_uc`, `fgac_abac`) and managed storage paths to match your workspace.
 
-**Use case:** Learn or reuse patterns for recursive CTEs (trees, stepwise evaluation, sessionization) in Databricks SQL.
+### Getting Started with SQL Scripting (`Getting Started with SQL Scripting.dbc`)
+Import via **Workspace → Import → File** in Databricks to expand the full notebook set.
 
----
+### Databricks SQL Collation (`Getting started with collation in databricks sql.sql`)
+Covers collation literals, schema/table defaults, `ALTER COLUMN ... COLLATE`, string functions (`contains`, `startswith`, `endswith`, `replace`), and locale-aware `ORDER BY`. Update the catalog/schema placeholder before running.
 
-## Summary
-
-| File | Type | Purpose |
-|------|------|---------|
-| Getting Started with Databricks ABAC | Notebook | Unity Catalog ABAC: row filters, column masking, tags, TO/EXCEPT |
-| Getting Started with SQL Scripting.dbc | .dbc archive | Importable SQL Scripting notebooks from the video |
-| Getting started with collation in databricks sql.sql | SQL | Collation (UNICODE, UTF8_LCASE, etc.) for case/locale-aware SQL |
-| Getting started with recursive CTE.sql | SQL | Recursive CTEs: hierarchy, formula evaluation, sessionization |
+### Recursive CTEs (`Getting started with recursive CTE.sql`)
+Three ready-to-run `WITH RECURSIVE` examples: employee-manager path traversal, arithmetic formula parsing, and 5-minute sliding/fixed-window sessionization.
 
 ---
 
-*Repository: [youssefmrini/Videos](https://github.com/youssefmrini/Videos)*
+## How to Use
+
+1. **Notebooks & SQL files (`.py`, `.sql`, `.ipynb`):** Clone this repository with Databricks Git Folders or import individual files via **Workspace → Import**.
+2. **`.dbc` archives:** Upload via **Workspace → Import → File**.
+3. Update placeholder catalog/schema names to match your Unity Catalog environment.
+
+---
+
+*More tutorials, guides, and newsletters at [nextgenlakehouse.com](https://nextgenlakehouse.com/) and [YouTube @nextgenlakehouse](https://www.youtube.com/@nextgenlakehouse).*
