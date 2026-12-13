@@ -11,6 +11,8 @@ Companion repository for the **[NextGenLakehouse YouTube channel](https://www.yo
 | **Tag Propagation & ABAC** | [`Tag Propagation.py`](./Tag%20Propagation.py) | Automatic Unity Catalog governed tag propagation across CTAS/downstream tables with ABAC column masking. |
 | **Unity Catalog Secrets** | [`Unity Catalog Secrets — Demo & Script.ipynb`](./Unity%20Catalog%20Secrets%20%E2%80%94%20Demo%20%26%20Script.ipynb) | End-to-end walkthrough of Unity Catalog secrets as 3-level securable objects (`catalog.schema.secret_name`). |
 | **Multi-Statement Transactions (MTT)** | [`Getting started with MTT.sql`](./Getting%20started%20with%20MTT.sql) | Catalog-managed Delta tables with `BEGIN ... END`, `BEGIN ATOMIC`, and `BEGIN TRANSACTION` / `COMMIT` / `ROLLBACK`. |
+| **Python Unit Testing Notebook** | [`databricks-unit-testing-demo/`](./databricks-unit-testing-demo/) | Full Databricks notebook walkthrough of Python unit testing (`pytest`, mocking, PySpark DataFrame assertions). |
+| **Delta Sharing (Airlines)** | [`delta-sharing-airlines-demo/`](./delta-sharing-airlines-demo/) | Importable `.dbc` end-to-end Delta Sharing demo (provider, receiver, Databricks-to-Databricks & REST API) with airline data. |
 | **Python Unit Testing on Databricks** | [`python-unit-tests-demo/`](./python-unit-tests-demo/) | Hands-on `pytest` demo (`pricing.py` + `test_pricing.py`) with a deliberate boundary bug to fix during live walkthroughs. |
 | **Databricks ABAC** | [`Getting Started with Databricks ABAC`](./Getting%20Started%20with%20Databricks%20ABAC) | Unity Catalog Attribute-Based Access Control: row filters, column masks, tags, `TO`/`EXCEPT` groups, and Iceberg tables. |
 | **SQL Scripting** | [`Getting Started with SQL Scripting.dbc`](./Getting%20Started%20with%20SQL%20Scripting.dbc) | Importable Databricks archive covering SQL variables, blocks, and control flow. |
@@ -48,6 +50,12 @@ Covers collation literals, schema/table defaults, `ALTER COLUMN ... COLLATE`, st
 
 ### Recursive CTEs (`Getting started with recursive CTE.sql`)
 Three ready-to-run `WITH RECURSIVE` examples: employee-manager path traversal, arithmetic formula parsing, and 5-minute sliding/fixed-window sessionization.
+
+### Python Unit Testing Notebook (`databricks-unit-testing-demo/`)
+Comprehensive Databricks notebook (`python_unit_testing_demo.py`) demonstrating `pytest`, fixtures, mocking, and PySpark DataFrame testing patterns directly inside Databricks. See [`databricks-unit-testing-demo/README.md`](./databricks-unit-testing-demo/README.md).
+
+### Delta Sharing Airlines Demo (`delta-sharing-airlines-demo/`)
+End-to-end Delta Sharing `.dbc` archive covering Provider setup, External Receiver consumption, Databricks-to-Databricks sharing, and the Delta Sharing REST API using airline flight datasets. See [`delta-sharing-airlines-demo/README.md`](./delta-sharing-airlines-demo/README.md).
 
 ---
 
